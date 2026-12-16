@@ -118,8 +118,12 @@ export default {
     const honeypotFilled = ((form.get("website") ?? "").toString().trim()) !== "";
 
     // A filled-in honeypot creates nothing and answers like any other
-    // submission (copy spec §2 and §7.3).
+    // submission (copy spec §2 and §7.3). The static marker keeps the path
+    // visible to the operator (§9.3: fixed text, never the address) -- on
+    // 2026-12-16 iOS AutoFill filled the then off-screen field and a real
+    // sign-up was swallowed with no trace.
     if (honeypotFilled) {
+      console.error("signup: honeypot filled");
       return redirect(url, CHECK_EMAIL_REDIRECT);
     }
 
