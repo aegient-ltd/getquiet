@@ -31,17 +31,18 @@
   <hr class="divider" />
 
   <main>
-    <!-- The notice body below renders docs/quiet_privacy_notice.md (v2.4)
-         from the quiet repository, converted at the TASK-106 Build and
-         amended at the TASK-108, TASK-111, TASK-118 and TASK-129 Builds.
-         The two are published together and must not drift: any change
-         lands in the markdown first and is re-converted here. The v2.4
-         effective date (4 December 2026) was set at the TASK-129 Build,
-         in both files in one step, as the date of the push that
-         publishes them (v2.3 was 23 November 2026; v2.2 13 November
-         2026; v2.1 27 October 2026). -->
+    <!-- The notice body below renders docs/quiet_privacy_notice.md (v2.5)
+         from the quiet repository, converted at the TASK-106 Build,
+         amended at the TASK-108, TASK-111, TASK-118 and TASK-129 Builds
+         and at the TASK-135 release. The two are published together and
+         must not drift: any change lands in the markdown first and is
+         re-converted here. The v2.5 effective date (29 December 2026)
+         was set at the TASK-135 release, in both files in one step, as
+         the date of the push that publishes them (v2.4 was 4 December
+         2026; v2.3 23 November 2026; v2.2 13 November 2026; v2.1
+         27 October 2026). -->
     <div class="card legal fade-up d1">
-<p>This privacy notice explains how Aegient Ltd collects and uses personal data in connection with <strong>Quiet</strong>, <strong>Quiet Protect</strong>, the <strong>getquiet.co.uk</strong> website and our <strong>scam-alert email</strong>. It reflects the position as at 4 December 2026. It also explains the rights available to individuals under UK data-protection law.</p>
+<p>This privacy notice explains how Aegient Ltd collects and uses personal data in connection with <strong>Quiet</strong>, <strong>Quiet Protect</strong>, the <strong>getquiet.co.uk</strong> website and our <strong>scam-alert email</strong>. It reflects the position as at 29 December 2026. It also explains the rights available to individuals under UK data-protection law.</p>
 <h2 id="who-we-are">1. Who we are</h2>
 <p>Aegient Ltd is the controller of the personal data covered by this notice.</p>
 <p>References in this notice to “Aegient”, “we”, “us” or “our” mean Aegient Ltd.</p>
@@ -75,6 +76,8 @@
 <p>We may collect names, email addresses, display names, account identifiers, service roles, subscription or account status, trusted-sender and blocked-sender entries, co-manager invitation status, and records of account or dashboard actions. This information is provided by the relevant Quiet user or Quiet Protect family manager, generated through use of the service, or obtained from the connected mailbox account.</p>
 <h3 id="mailbox-and-message-information">4.2 Mailbox and message information</h3>
 <p>Where a mailbox is connected, we process information needed to provide the service. This may include the sender’s name and email address, recipient information, subject line, plain-text message body, HTML message body, date and time received, message identifiers, attachment filenames, types and sizes, sender history and information about how the message was routed or handled. Attachment content is processed when a protected person opens an attachment and is not stored by us. Quiet stores message information required to provide and improve its triage functions.</p>
+<p>Many emails show pictures that are kept on the sender’s own servers rather than in the email itself, such as a logo or a product photo. For Quiet Protect, when an email is delivered to the protected person, or a family manager releases one that was held, we fetch those pictures from the sender’s servers and keep a copy with the email. The protected person’s device then shows our copy, so it never contacts the sender’s servers.</p>
+<p>We do not fetch pictures for the first email from a sender Quiet has not seen before, unless a family manager has released it. We do not fetch tiny images whose only purpose is to tell a sender that an email was opened. From the date this notice takes effect, we also fetch pictures under the same rules for emails delivered in the 30 days before it.</p>
 <h3 id="ai-generated-and-service-generated-information">4.3 AI-generated and service-generated information</h3>
 <p>We generate and store information such as importance, urgency, scam or threat scores; confidence ratings; signal labels; routing outcomes; threat explanations; and records of Quiet user or Quiet Protect family manager overrides and other interventions.</p>
 <h3 id="authentication-and-technical-information">4.4 Authentication and technical information</h3>
@@ -131,7 +134,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Provide and administer Quiet Protect for the protected person</td>
-<td style="text-align: left;">Protected-person account details; mailbox and message information; OAuth tokens; AI scores; routing outcomes</td>
+<td style="text-align: left;">Protected-person account details; mailbox and message information; copies of pictures linked from delivered email; OAuth tokens; AI scores; routing outcomes</td>
 <td style="text-align: left;">Performance of our contract with, or steps requested by, the protected person</td>
 </tr>
 <tr>
@@ -196,9 +199,11 @@
 <li><p>Amazon Web Services Bedrock: our AI-scoring provider. The information sent for scoring, and for the check described in section 6, includes the sender’s identity, subject line and plain-text message body. Amazon Web Services states that neither it nor third-party model providers use customer inputs to, or outputs from, Amazon Bedrock to train Amazon Nova, Amazon Titan or any third-party models.</p></li>
 <li><p>Railway: hosting provider for our backend service and production PostgreSQL database.</p></li>
 <li><p>Amazon Web Services Simple Email Service: used in its London region for limited transactional messages, including co-manager invitation and account-coordination messages. Those messages may include the recipient’s email address, subject line and a short message body, but not protected-person email content or AI-scoring output.</p></li>
+<li><p>Amazon Web Services Simple Storage Service (S3): used in its London region to keep the copies of pictures described in section 4.2, in private, encrypted storage.</p></li>
 <li><p>Cloudflare: used for DNS, email routing and website delivery, including passing scam-alert sign-ups to EmailOctopus. Cloudflare may process limited network and access-log information such as IP address, request path and time. For the Turnstile check on the sign-up page it also processes technical information about your browser and device, such as your IP address and the type of browser you use. Cloudflare does this on our behalf, and also uses that information as a separate controller to improve how Turnstile detects automated programs, as its Turnstile privacy addendum explains.</p></li>
 <li><p>EmailOctopus (Three Hearts Digital Ltd, a UK company): sends our scam-alert email and keeps the list of people who have signed up. It stores that list with Amazon Web Services in the European Union, mainly in Ireland. EmailOctopus and the companies it uses to provide its service process this information on our behalf. Some of those companies are in the United States.</p></li>
 <li><p>Senders asked to stop. When the protected person or the family manager asks Quiet Protect to stop a sender, that sender receives an unsubscribe request at the address it declared, as described in section 4.9. The sender already holds the protected person’s email address, and handles the request under its own terms.</p></li>
+<li><p>Senders whose email links to pictures. When we fetch a picture, as described in section 4.2, the sender, or a company that stores pictures for it, receives a request from our server at about the time the email is delivered. That tells the sender the email arrived. It does not tell the sender whether or when the protected person reads the email, or anything about their device or where they are. Some senders build a picture’s address so that it identifies the person they sent it to, and those senders can tell whose email arrived. The sender handles the request under its own terms.</p></li>
 </ul>
 <p>If you would like to learn more about the processing activities of these companies or their products and services, then you should refer to the privacy information on their websites.</p>
 <p>We may also disclose information to professional advisers, regulators, courts, law-enforcement bodies or other authorities where necessary and lawful, and to a purchaser or prospective purchaser in connection with a corporate transaction subject to appropriate safeguards.</p>
@@ -212,6 +217,7 @@
 <li><p><strong>Active accounts</strong>: we retain account, message, routing and related service information while needed to provide the service and maintain its security and reliability.</p></li>
 <li><p><strong>Removed protected-person accounts</strong>: operational data is ordinarily kept in a recoverable, soft-deleted state for up to 30 days and is then permanently deleted through our scheduled deletion process. A formal erasure request may be handled separately and may bypass that restoration period where applicable.</p></li>
 <li><p><strong>Backups</strong>: deleted information may remain in protected point-in-time backups for a limited additional period until those backups expire or are overwritten. Backup copies are not used for ordinary business purposes.</p></li>
+<li><p><strong>Pictures from emails:</strong> we keep the copies described in section 4.2 for as long as we keep the email they came from, and delete them with it. We delete any copy still held 745 days after we fetched it.</p></li>
 <li><p><strong>Invitations:</strong> invitation links are intended to expire after seven days. We retain only limited invitation records for account administration, security and accountability for as long as necessary for those purposes.</p></li>
 <li><p><strong>Security and audit records:</strong> we retain restricted records of authority-changing and security-relevant events where necessary to protect the service, demonstrate accountability and establish, exercise or defend legal claims. Access is restricted, and family managers cannot view the audit log.</p></li>
 <li><p><strong>Scam-alert email:</strong> we keep the information in section 4.7 while you are subscribed. If you sign up but do not confirm, we delete your details within two months. Within a month of you unsubscribing, we delete your optional answer about an email provider. We keep your email address, the fact that you unsubscribed and the record of your consent for as long as we send the scam-alert email. This makes sure we do not email you again. It also shows that we only emailed you while you agreed.</p></li>
