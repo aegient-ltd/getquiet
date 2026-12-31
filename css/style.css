@@ -780,9 +780,9 @@ footer a { color: var(--ink-soft); }
     top: 56px;
     left: 0;
     right: 0;
-    background: rgba(247, 245, 242, 0.98);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    /* The page's own background, solid, so the panel follows light and dark
+       with its text and nothing shows through it. */
+    background: var(--bg);
     border-bottom: 1px solid var(--rule);
     flex-direction: column;
     padding: 16px 24px 20px;
