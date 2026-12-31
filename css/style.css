@@ -781,9 +781,13 @@ footer a { color: var(--ink-soft); }
     left: 0;
     right: 0;
     /* The page's own background, solid, so the panel follows light and dark
-       with its text and nothing shows through it. */
+       with its text and nothing shows through it. It fills the screen below
+       the bar, so its lower edge never cuts across the text behind. */
     background: var(--bg);
-    border-bottom: 1px solid var(--rule);
+    height: calc(100vh - 56px);
+    height: calc(100dvh - 56px);
+    overflow-y: auto;
+    border-top: 1px solid var(--rule);
     flex-direction: column;
     padding: 16px 24px 20px;
     gap: 0;
